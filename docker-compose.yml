@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: colibri
+      POSTGRES_PASSWORD: colibri
+      POSTGRES_DB: colibri_reservations
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_reservations:/var/lib/postgresql/data
+  app:
+    build: .
+    env_file: [.env]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      PORT: ${PORT}
+    ports:
+      - "3003:3003"
+    depends_on:
+      - postgres
+volumes:
+  pgdata_reservations:
